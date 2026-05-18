@@ -545,10 +545,6 @@
 /* STATIC MODE */
 /* ============================= */
 
-html {
-  opacity: 0;
-}
-
 html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;

@@ -43,7 +43,7 @@ export function Footer() {
                 {isFr ? 'Bien-etre & IA' : 'Wellness & AI'}
               </p>
             </div>
-            <p className="max-w-xs text-[15px] font-bold leading-[1.35] tracking-normal text-[var(--mindly-primary-light)]">
+            <p className="max-w-xs text-sm font-medium leading-[1.7] tracking-normal text-[var(--mindly-primary-light)]">
               {isFr
                 ? "Plateforme de bien-etre mental propulsee par l'intelligence artificielle. Analyse Big Five, journal de reves, suivi quotidien et accompagnement personnalise."
                 : 'AI-powered mental wellness platform. Big Five analysis, dream journal, daily tracking, and personalized support.'}
@@ -57,13 +57,13 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--mindly-primary-light)]">{isFr ? 'Navigation' : 'Navigation'}</p>
+            <p className="text-[15px] font-bold leading-[1.35] tracking-normal text-[var(--mindly-primary-light)]">{isFr ? 'Navigation' : 'Navigation'}</p>
             <ul className="space-y-2.5">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-xs font-medium text-[var(--mindly-primary-light)] transition hover:text-[var(--mindly-primary)]"
+                    className="text-sm font-medium text-[var(--mindly-primary-light)] transition hover:text-[var(--mindly-primary)]"
                   >
                     {item.label}
                   </Link>
@@ -73,13 +73,13 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--mindly-primary-light)]">{isFr ? 'Ressources' : 'Resources'}</p>
+            <p className="text-[15px] font-bold leading-[1.35] tracking-normal text-[var(--mindly-primary-light)]">{isFr ? 'Ressources' : 'Resources'}</p>
             <ul className="space-y-2.5">
               {ressources.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-xs font-medium text-[var(--mindly-primary-light)] transition hover:text-[var(--mindly-primary)]"
+                    className="text-sm font-medium text-[var(--mindly-primary-light)] transition hover:text-[var(--mindly-primary)]"
                   >
                     {item.label}
                   </Link>
@@ -89,13 +89,13 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--mindly-primary-light)]">{isFr ? 'Legal' : 'Legal'}</p>
+            <p className="text-[15px] font-bold leading-[1.35] tracking-normal text-[var(--mindly-primary-light)]">{isFr ? 'Legal' : 'Legal'}</p>
             <ul className="space-y-2.5">
               {legal.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-xs font-medium text-[var(--mindly-primary-light)] transition hover:text-[var(--mindly-primary)]"
+                    className="text-sm font-medium text-[var(--mindly-primary-light)] transition hover:text-[var(--mindly-primary)]"
                   >
                     {item.label}
                   </Link>

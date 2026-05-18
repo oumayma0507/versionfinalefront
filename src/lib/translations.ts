@@ -4,9 +4,9 @@ export const translations = {
   fr: {
     navbar: {
       accueil: 'Accueil',
-      fonctionnalites: 'Fonctionnalités',
-      aPropos: 'À propos',
-      contact: 'Contact',
+      fonctionnalites: 'Nos Services',
+      aPropos: 'Qui sommes-nous ?',
+      contact: 'Restons en contact',
       login: 'Se connecter',
       switchLang: 'Passer en anglais',
     },
@@ -131,10 +131,10 @@ export const translations = {
 
   en: {
     navbar: {
-      accueil: 'Home',
-      fonctionnalites: 'Features',
-      aPropos: 'About',
-      contact: 'Contact',
+      accueil: 'Essentials',
+      fonctionnalites: 'Our Services',
+      aPropos: 'Who are we?',
+      contact: 'Stay in touch',
       login: 'Sign in ?',
       switchLang: 'Switch to French',
     },
@@ -259,4 +259,3 @@ export const translations = {
 }
 
 export type Translations = typeof translations.fr
-

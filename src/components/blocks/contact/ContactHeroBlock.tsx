@@ -5,16 +5,52 @@ import { AppBadge } from '@/components/ui/badge'
 import { TextAnimate } from '@/components/ui/text-animate'
 import { useLanguage } from '@/contexts/LanguageContext'
 
-export default function ContactHeroBlock() {
+type ContactHeroBlockProps = {
+  brand?: string
+  titleFr?: string
+  titleEn?: string
+  descriptionFr?: string
+  descriptionEn?: string
+  stats?: {
+    icon?: string | null
+    value?: string | null
+    labelFr?: string | null
+    labelEn?: string | null
+  }[]
+}
+
+export default function ContactHeroBlock({
+  brand = 'Mindly',
+  titleFr = 'contactez notre equipe',
+  titleEn = 'contact our team',
+  descriptionFr = 'Une question, un bug, un partenariat ? Notre equipe vous repond personnellement sous 24h.',
+  descriptionEn = 'A question, bug, or partnership request? Our team replies personally within 24h.',
+  stats,
+}: ContactHeroBlockProps) {
   const { lang } = useLanguage()
   const isFr = lang === 'fr'
 
-  const STATS = [
-    { Icon: Sparkles, value: '<24h', label: isFr ? 'Temps de reponse' : 'Response time' },
-    { Icon: ShieldCheck, value: '100%', label: isFr ? 'Chiffrement total' : 'End-to-end encryption' },
-    { Icon: Star, value: '4.9', label: isFr ? 'Satisfaction client' : 'Customer satisfaction' },
-    { Icon: Users, value: '12 400+', label: isFr ? 'Etudiants aides' : 'Students helped' },
-  ]
+  const iconMap = {
+    sparkles: Sparkles,
+    shieldCheck: ShieldCheck,
+    star: Star,
+    users: Users,
+  }
+
+  const STATS = (
+    stats?.length
+      ? stats
+      : [
+          { icon: 'sparkles', value: '<24h', labelFr: 'Temps de reponse', labelEn: 'Response time' },
+          { icon: 'shieldCheck', value: '100%', labelFr: 'Chiffrement total', labelEn: 'End-to-end encryption' },
+          { icon: 'star', value: '4.9', labelFr: 'Satisfaction client', labelEn: 'Customer satisfaction' },
+          { icon: 'users', value: '12 400+', labelFr: 'Etudiants aides', labelEn: 'Students helped' },
+        ]
+  ).map((stat) => ({
+    Icon: iconMap[(stat.icon || 'sparkles') as keyof typeof iconMap] ?? Sparkles,
+    value: stat.value || '',
+    label: isFr ? stat.labelFr || '' : stat.labelEn || '',
+  }))
 
   return (
     <div style={{ textAlign: 'center', marginBottom: 34 }}>
@@ -25,18 +61,10 @@ export default function ContactHeroBlock() {
           by="word"
           className="inline bg-gradient-to-r from-[var(--mindly-primary)] to-[var(--mindly-primary-light)] bg-clip-text text-transparent"
         >
-          Mindly
+          {brand}
         </TextAnimate>{' '}
         <TextAnimate as="span" animation="slideUp" by="word" className="inline">
-          {isFr ? 'contactez notre' : 'contact our'}
-        </TextAnimate>{' '}
-        <TextAnimate
-          as="span"
-          animation="slideUp"
-          by="word"
-          className="inline-block pb-[2px] text-[var(--mindly-text)]"
-        >
-          {isFr ? 'équipe' : 'team'}
+          {isFr ? titleFr : titleEn}
         </TextAnimate>
       </h1>
 
@@ -49,9 +77,7 @@ export default function ContactHeroBlock() {
           lineHeight: 1.75,
         }}
       >
-        {isFr
-          ? 'Une question, un bug, un partenariat ? Notre equipe vous repond personnellement sous 24h.'
-          : 'A question, bug, or partnership request? Our team replies personally within 24h.'}
+        {isFr ? descriptionFr : descriptionEn}
       </p>
 
       <div
@@ -65,7 +91,12 @@ export default function ContactHeroBlock() {
         }}
       >
         {STATS.map((s, i) => (
-          <AppBadge key={i} icon={<s.Icon size={14} />} className="min-w-[205px] justify-center gap-2" style={{ minWidth: i === 3 ? 205 : 0 }}>
+          <AppBadge
+            key={i}
+            icon={<s.Icon size={14} />}
+            className="min-w-[205px] justify-center gap-2"
+            style={{ minWidth: i === 3 ? 205 : 0 }}
+          >
             {s.value} {s.label}
           </AppBadge>
         ))}

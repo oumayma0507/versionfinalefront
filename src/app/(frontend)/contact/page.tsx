@@ -1,12 +1,23 @@
-﻿import ContactHeroBlock from '@/components/blocks/contact/ContactHeroBlock'
-import ContactInfosBlock from '@/components/blocks/contact/ContactInfosBlock'
-import ContactFormBlock from '@/components/blocks/contact/ContactFormBlock'
+import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { queryPageBySlug } from '@/utilities/queryPageBySlug'
+import { draftMode } from 'next/headers'
 
-export const dynamic = 'force-static'
+const fallbackLayout = [{ blockType: 'contactHero' }, { blockType: 'contactContent' }]
 
-export default function PageContact() {
+export default async function PageContact() {
+  const { isEnabled: draft } = await draftMode()
+  const page = await queryPageBySlug({ slug: 'contact' })
+  const layout = page?.layout?.length ? page.layout : fallbackLayout
+
   return (
-    <div style={{ padding: '8px 0 26px', fontFamily: 'var(--font-zain), sans-serif', background: 'var(--mindly-bg)' }}>
+    <div
+      style={{
+        padding: '8px 0 26px',
+        fontFamily: 'var(--font-zain), sans-serif',
+        background: 'var(--mindly-bg)',
+      }}
+    >
       <section
         style={{
           maxWidth: 1240,
@@ -18,19 +29,8 @@ export default function PageContact() {
           position: 'relative',
         }}
       >
-        <ContactHeroBlock />
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: 18,
-            alignItems: 'start',
-          }}
-        >
-          <ContactInfosBlock />
-          <ContactFormBlock />
-        </div>
+        {draft && <LivePreviewListener />}
+        <RenderBlocks blocks={layout} />
       </section>
     </div>
   )

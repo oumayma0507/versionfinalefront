@@ -472,7 +472,7 @@ function DetailBox({ source }: { source: StressSource | null }) {
     <motion.div
       layout
       transition={{ duration: 0.2 }}
-      className={`mx-auto mt-[14px] flex min-h-[44px] ${CHART_FRAME_CLASS} items-center gap-[10px] rounded-[16px] border border-[var(--mindly-border)] bg-[var(--mindly-bg)] p-[12px_16px] font-[family-name:var(--font-zain)] text-[15.5px] font-normal leading-[1.5] text-[var(--mindly-purple-muted)]`}
+      className={`mx-auto mb-[14px] flex min-h-[44px] ${CHART_FRAME_CLASS} items-center gap-[10px] rounded-[16px] border border-[var(--mindly-border)] bg-white p-[12px_16px] font-[family-name:var(--font-zain)] text-[15.5px] font-normal leading-[1.5] text-[var(--mindly-purple-muted)] shadow-[0_10px_28px_rgba(137,94,248,0.08)]`}
     >
       {source ? (
         <>
@@ -500,6 +500,8 @@ function StressBarChart() {
     <div>
       <Header />
 
+      <DetailBox source={active !== null ? sources[active] ?? null : null} />
+
       <div
         ref={ref}
         className="overflow-x-auto p-[12px_8px_20px]"
@@ -512,8 +514,6 @@ function StressBarChart() {
 
         <Legend />
       </div>
-
-      <DetailBox source={active !== null ? sources[active] ?? null : null} />
     </div>
   )
 }

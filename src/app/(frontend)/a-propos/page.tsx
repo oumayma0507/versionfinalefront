@@ -1,18 +1,25 @@
-﻿import AboutHeroBlock from '@/components/blocks/about/AboutHeroBlock'
-import AboutTeamBlock from '@/components/blocks/about/AboutTeamBlock'
-import AboutEthicsBlock from '@/components/blocks/about/AboutEthicsBlock'
-import AboutVisionBlock from '@/components/blocks/about/AboutVisionBlock'
+import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { queryPageBySlug } from '@/utilities/queryPageBySlug'
+import { draftMode } from 'next/headers'
 
-export const dynamic = 'force-static'
+const fallbackLayout = [
+  { blockType: 'aboutHero' },
+  { blockType: 'aboutTeam' },
+  { blockType: 'aboutEthics' },
+  { blockType: 'aboutVision' },
+]
 
-export default function PageAPropos() {
+export default async function PageAPropos() {
+  const { isEnabled: draft } = await draftMode()
+  const page = await queryPageBySlug({ slug: 'a-propos' })
+  const layout = page?.layout?.length ? page.layout : fallbackLayout
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-[var(--mindly-bg)] px-4 py-14 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl relative">
-        <AboutHeroBlock />
-        <AboutTeamBlock />
-        <AboutEthicsBlock />
-        <AboutVisionBlock />
+        {draft && <LivePreviewListener />}
+        <RenderBlocks blocks={layout} />
       </div>
     </main>
   )

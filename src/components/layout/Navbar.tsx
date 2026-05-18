@@ -40,8 +40,8 @@ export function Navbar() {
 
   return (
     <nav className="sticky top-0 z-[100] border-b border-[rgba(137,94,248,0.10)] bg-[rgba(246,240,255,0.82)] backdrop-blur-[18px]">
-      <div className="mx-auto flex h-[70px] w-full max-w-[1200px] items-center justify-between px-5 lg:px-14">
-        <Link href="/" className="flex flex-col" onClick={() => setOpen(false)}>
+      <div className="relative mx-auto flex h-[70px] w-full max-w-none items-center justify-between px-5 lg:px-14">
+        <Link href="/" className="flex flex-col lg:translate-x-4" onClick={() => setOpen(false)}>
           <span className="bg-gradient-to-r from-[#895EF8] to-[#A987FF] bg-clip-text font-[family-name:var(--font-zain)] text-[19px] font-bold leading-none text-transparent">
             Mindly
           </span>
@@ -50,17 +50,17 @@ export function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-4 md:flex">
           {navLinks.map((link) => {
             const active = isActive(link.href)
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`group relative rounded-full px-4 py-2 text-[14.5px] font-bold transition-all duration-200 ${
+                className={`group relative rounded-[var(--mindly-radius-md)] px-4 py-2 text-[14.5px] font-bold transition-all duration-200 ${
                   active
-                    ? 'bg-white text-[#895EF8] shadow-[0_8px_22px_rgba(137,94,248,0.12)]'
-                    : 'text-[#8D82AA] hover:bg-[rgba(137,94,248,0.09)] hover:text-[#895EF8]'
+                    ? 'border border-transparent bg-white text-[#895EF8] shadow-[0_8px_22px_rgba(137,94,248,0.12)]'
+                    : 'border border-transparent text-[#8D82AA] hover:bg-[rgba(137,94,248,0.09)] hover:text-[#895EF8]'
                 }`}
               >
                 {link.label}
@@ -73,7 +73,17 @@ export function Navbar() {
             )
           })}
 
-          <div className="ml-2 flex items-center gap-2">
+        </div>
+
+        <div className="absolute right-8 top-1/2 hidden -translate-y-1/2 items-center gap-8 md:flex lg:right-10">
+          <Link
+            href="/se-connecter"
+            className={`${appBadgeCtaClass} !min-h-[38px] !min-w-[145px] !w-[145px] px-3 py-1.5 text-[14px]`}
+          >
+            <span className="relative z-10">{t.navbar.login}</span>
+          </Link>
+
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={toggleLang}
@@ -101,15 +111,6 @@ export function Navbar() {
               {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
           </div>
-        </div>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/se-connecter"
-            className={appBadgeCtaClass}
-          >
-            <span className="relative z-10">{t.navbar.login}</span>
-          </Link>
         </div>
 
         <button

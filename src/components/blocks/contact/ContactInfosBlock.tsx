@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import type { ComponentType } from 'react'
 import { Handshake, LifeBuoy, Mail } from 'lucide-react'
-import { TEAM_AVATARS } from './contactData'
+import { TEAM_AVATARS as DEFAULT_TEAM_AVATARS } from './contactData'
 import { AppBadge, appBadgeCtaCompactClass } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -159,10 +159,47 @@ function FaqItem({
   )
 }
 
-export default function ContactInfosBlock() {
+type ContactInfosBlockProps = {
+  emailsTitleFr?: string
+  emailsTitleEn?: string
+  emails?: {
+    icon?: string | null
+    tagFr?: string | null
+    tagEn?: string | null
+    address?: string | null
+    descFr?: string | null
+    descEn?: string | null
+  }[]
+  teamTextFr?: string
+  teamTextEn?: string
+  teamAvatars?: { initials?: string | null }[]
+  faqTitleFr?: string
+  faqTitleEn?: string
+  faqItems?: {
+    qFr?: string | null
+    qEn?: string | null
+    aFr?: string | null
+    aEn?: string | null
+  }[]
+}
+
+export default function ContactInfosBlock({
+  emailsTitleFr = 'Adresses email',
+  emailsTitleEn = 'Email addresses',
+  emails,
+  teamTextFr = 'Notre equipe lit chaque message personnellement',
+  teamTextEn = 'Our team reads each message personally',
+  teamAvatars,
+  faqTitleFr = 'FAQ rapide',
+  faqTitleEn = 'Quick FAQ',
+  faqItems,
+}: ContactInfosBlockProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const { lang } = useLanguage()
   const isFr = lang === 'fr'
+  const TEAM_AVATARS = teamAvatars?.length
+    ? teamAvatars.map((avatar) => avatar.initials || '').filter(Boolean)
+    : DEFAULT_TEAM_AVATARS
 
   const EMAILS = isFr
     ? [
@@ -196,7 +233,7 @@ export default function ContactInfosBlock() {
     <div>
       <Card variant="surface" radius="lg" padding="md" style={{ marginBottom: 16 }}>
         <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--mindly-purple-muted)', marginBottom: 16 }}>
-          {isFr ? 'Adresses email' : 'Email addresses'}
+          {isFr ? emailsTitleFr : emailsTitleEn}
         </p>
         {EMAILS.map((e, i) => (
           <EmailCard
@@ -220,7 +257,7 @@ export default function ContactInfosBlock() {
         }}
       >
         <p style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.6, marginBottom: 14 }}>
-          {isFr ? 'Notre equipe lit chaque message personnellement' : 'Our team reads each message personally'}
+          {isFr ? teamTextFr : teamTextEn}
         </p>
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: 14 }}>
           {TEAM_AVATARS.map((initials, i) => (
@@ -282,7 +319,7 @@ export default function ContactInfosBlock() {
       <Card variant="surface" radius="lg" padding="md">
         <div style={{ marginBottom: 14 }}>
           <AppBadge variant="outline" size="sm" className="border-[var(--mindly-border-violet)] bg-[var(--mindly-surface-soft)] text-[var(--mindly-purple-muted)] tracking-[0.14em]">
-            {isFr ? 'FAQ rapide' : 'Quick FAQ'}
+            {isFr ? faqTitleFr : faqTitleEn}
           </AppBadge>
         </div>
         {FAQ_ITEMS.map((item, i) => (

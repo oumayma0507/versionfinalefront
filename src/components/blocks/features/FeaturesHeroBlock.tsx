@@ -210,7 +210,7 @@ export default function FeaturesHeroBlock() {
             </article>
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              <article className="min-h-[132px] rounded-[20px] border border-[var(--mindly-lavender-600)] bg-[linear-gradient(90deg,#895ef8,#a987ff)] p-3.5 text-white shadow-[0_12px_26px_rgba(137,94,248,0.22)]">
+              <article className="flex min-h-[132px] flex-col rounded-[20px] border border-[var(--mindly-lavender-600)] bg-[linear-gradient(90deg,#895ef8,#a987ff)] p-3.5 text-white shadow-[0_12px_26px_rgba(137,94,248,0.22)]">
                 <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-[12px] bg-white/14">
                   <Shield className="h-4 w-4" />
                 </div>
@@ -222,12 +222,12 @@ export default function FeaturesHeroBlock() {
                     ? '100% chiffrées, jamais partagées. Votre confidentialité avant tout.'
                     : '100% encrypted, never shared. Your privacy first.'}
                 </p>
-                <span className="mt-3 inline-flex rounded-full border border-white/40 bg-white/12 px-3 py-1 text-[11.5px] font-semibold">
+                <span className="mt-auto inline-flex w-fit rounded-full border border-white/40 bg-white/12 px-3 py-1 text-[11.5px] font-semibold">
                   {isFr ? 'Privé' : 'Private'}
                 </span>
               </article>
 
-              <article className="min-h-[132px] rounded-[20px] border border-[var(--mindly-border)] bg-white p-3.5 shadow-[0_12px_26px_rgba(137,94,248,0.08)]">
+              <article className="flex min-h-[132px] flex-col rounded-[20px] border border-[var(--mindly-border)] bg-white p-3.5 shadow-[0_12px_26px_rgba(137,94,248,0.08)]">
                 <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-[12px] bg-[var(--mindly-bg-strong)] text-[var(--mindly-primary)]">
                   <MessageCircle className="h-4 w-4" />
                 </div>
@@ -237,9 +237,12 @@ export default function FeaturesHeroBlock() {
                 <p className="mt-2 text-[12px] font-medium leading-5 text-[var(--mindly-purple-muted)]">
                   {isFr ? 'Humain ou IA, toujours disponible.' : 'Human or AI, always available.'}
                 </p>
+                <span className="mt-auto inline-flex w-fit rounded-full border border-[var(--mindly-lavender-600)] bg-white px-3 py-1 text-[11.5px] font-semibold text-[var(--mindly-primary)]">
+                  {isFr ? 'Pour étudiant' : 'For students'}
+                </span>
               </article>
 
-              <article className="min-h-[132px] rounded-[20px] border border-[var(--mindly-lavender-500)] bg-[var(--mindly-lavender-50)] p-3.5 shadow-[0_12px_26px_rgba(137,94,248,0.06)]">
+              <article className="flex min-h-[132px] flex-col rounded-[20px] border border-[var(--mindly-lavender-500)] bg-[var(--mindly-lavender-50)] p-3.5 shadow-[0_12px_26px_rgba(137,94,248,0.06)]">
                 <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-[12px] bg-[var(--mindly-bg-strong)] text-[var(--mindly-primary)]">
                   <Mic className="h-4 w-4" />
                 </div>
@@ -251,7 +254,7 @@ export default function FeaturesHeroBlock() {
                     ? 'Un échange guidé pour mieux comprendre votre état émotionnel.'
                     : 'A guided conversation to better understand your emotional state.'}
                 </p>
-                <span className="mt-3 inline-flex rounded-full border border-[var(--mindly-lavender-600)] bg-white px-3 py-1 text-[11.5px] font-semibold text-[var(--mindly-primary)]">
+                <span className="mt-auto inline-flex w-fit rounded-full border border-[var(--mindly-lavender-600)] bg-white px-3 py-1 text-[11.5px] font-semibold text-[var(--mindly-primary)]">
                   {isFr ? 'Analyse vocale' : 'Voice analysis'}
                 </span>
               </article>

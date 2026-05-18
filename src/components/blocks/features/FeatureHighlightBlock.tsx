@@ -197,7 +197,7 @@ export default function FeatureHighlightBlock() {
           {features.map((feature, index) => (
             <motion.article
               key={feature.number}
-              className={`group relative overflow-hidden rounded-[24px] p-6 transition-all duration-300 ease-out hover:-translate-y-[6px] hover:border-[var(--mindly-primary)] hover:shadow-[0_30px_76px_rgba(74,35,176,0.34)] ${
+              className={`group relative flex flex-col overflow-hidden rounded-[24px] p-6 transition-all duration-300 ease-out hover:-translate-y-[6px] hover:border-[var(--mindly-primary)] hover:shadow-[0_30px_76px_rgba(74,35,176,0.34)] ${
                 'border border-[var(--mindly-primary-soft)]/70 bg-white/90 text-[var(--mindly-text-dark)] shadow-[0_22px_58px_rgba(74,35,176,0.12)]'
               }`}
               style={{ animationDelay: `${index * 80}ms` }}
@@ -280,7 +280,7 @@ export default function FeatureHighlightBlock() {
               </motion.div>
 
               <motion.div
-                className="relative mt-7 flex items-center"
+                className="relative mt-auto flex items-center pt-7"
                 initial={innerInitial}
                 whileInView={innerAnimate}
                 viewport={{ once: true, amount: 0.45 }}

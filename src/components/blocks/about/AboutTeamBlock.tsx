@@ -386,7 +386,16 @@ export default function AboutTeamBlock() {
                     viewport={{ once: true, amount: 0.4 }}
                     transition={{ duration: 0.35, delay: 0.28 + index * 0.1, ease: smoothEase }}
                   >
-                    <span className="text-[13px] tracking-[0.22em] text-[var(--mindly-warning)]">?????</span>
+                    <span
+                      aria-label={`${specialiste.note} sur 5`}
+                      className="text-[13px] tracking-[0.22em] text-[var(--mindly-warning)]"
+                    >
+                      {Array.from({ length: 5 }).map((_, starIndex) => (
+                        <span key={starIndex} aria-hidden="true">
+                          ★
+                        </span>
+                      ))}
+                    </span>
                     <span className="text-[13px] font-semibold text-[var(--mindly-primary-muted)]">{specialiste.note}</span>
                   </motion.div>
                   <motion.p
